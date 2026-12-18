@@ -1,0 +1,13 @@
+class Solution:
+    def uniqueMorseRepresentations(self, words: list[str]) -> int:
+        morse=[".-","-...","-.-.","-..",".","..-.","--.","....","..",".---","-.-",".-..","--","-.","---",".--.","--.-",".-.","...","-","..-","...-",".--","-..-","-.--","--.."]
+        let="abcdefghijklmnopqrstuvwxy"
+        d=dict(zip(let,morse))
+        res=[]
+        for i in words:
+            s=""
+            for j in i:
+                s=s+d[i]
+            if s not in res:
+                res.append(s)
+        return len(res)
